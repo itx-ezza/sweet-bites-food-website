@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bites | Food & Cafe</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff9f4;
+    font-family: Georgia, serif;
+    color: #573b35;
+}
+
+/* NAVBAR */
+
+header {
+    background: #fff0e9;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    color: #b75b62;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #65443d;
+    margin: 10px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #d47780;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 530px;
+    background: linear-gradient(120deg,#f9dfd8,#fff1e9,#f5d9c8);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 55px 8%;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hero-text {
+    max-width: 450px;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    color: #a84f56;
+    line-height: 1.2;
+}
+
+.hero-text p {
+    margin: 20px 0;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    background: #b95e65;
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #854148;
+}
+
+.hero img {
+    width: 340px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 48% 48% 20px 20px;
+    border: 8px solid white;
+    box-shadow: 0 10px 30px #c9a29a;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 35px;
+    color: #a9565b;
+    margin-bottom: 12px;
+}
+
+.subheading {
+    color: #987d72;
+    margin-bottom: 35px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.category {
+    background: #fceae3;
+    width: 150px;
+    padding: 25px 10px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-8px);
+    background: #f6d8d0;
+}
+
+.category span {
+    font-size: 35px;
+}
+
+.category h3 {
+    margin-top: 12px;
+}
+
+/* MENU */
+
+.menu {
+    background: #fff0e9;
+}
+
+.food-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.food-card {
+    width: 250px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    box-shadow: 0 5px 20px #ead6cf;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 17px 0 8px;
+    font-size: 21px;
+}
+
+.food-card p {
+    color: #947c72;
+    font-size: 14px;
+    padding: 0 10px;
+}
+
+.price {
+    color: #b85e65;
+    font-size: 21px;
+    font-weight: bold;
+    display: block;
+    margin-top: 13px;
+}
+
+/* SPECIAL */
+
+.special {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: #f8e3dc;
+    text-align: left;
+}
+
+.special img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.special-text {
+    max-width: 400px;
+}
+
+.special-text h2 {
+    font-size: 36px;
+    color: #a84f56;
+    margin-bottom: 18px;
+}
+
+.special-text p {
+    line-height: 1.8;
+}
+
+/* ORDER FORM */
+
+.order-section {
+    background: #fff5ef;
+}
+
+.order-box {
+    background: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #ead5cd;
+    text-align: left;
+}
+
+.order-box label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #a9565b;
+    font-weight: bold;
+}
+
+.order-box input,
+.order-box select,
+.order-box textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ead2ca;
+    border-radius: 12px;
+    outline: none;
+    background: #fffaf7;
+    color: #573b35;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.order-box input:focus,
+.order-box select:focus,
+.order-box textarea:focus {
+    border-color: #c66c74;
+}
+
+.order-box textarea {
+    resize: vertical;
+}
+
+.order-btn {
+    width: 100%;
+    border: none;
+    background: #b95e65;
+    color: white;
+    padding: 16px;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-size: 17px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    background: #854148;
+    transform: translateY(-3px);
+}
+
+/* ABOUT */
+
+.about {
+    max-width: 750px;
+    margin: auto;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #704a42;
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer h2 {
+    color: #ffe0d7;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+    }
+
+    .hero img {
+        width: 270px;
+        height: 300px;
+    }
+
+    .special {
+        text-align: center;
+    }
+
+    .special img {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .order-box {
+        padding: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">🍓 Sweet Bites</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Order Now</a>
+        <a href="#about">About</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<div class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h1>Good Food, Good Mood!</h1>
+
+        <p>
+        Welcome to Sweet Bites! Enjoy delicious food,
+        yummy desserts and refreshing drinks.
+        Every bite is made with love.
+        </p>
+
+        <a href="#menu" class="btn">Explore Menu ♡</a>
+
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800"
+    alt="Delicious food">
+
+</div>
+
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+    <h2 class="heading">What Are You Craving?</h2>
+
+    <p class="subheading">
+        A little something for every mood ♡
+    </p>
+
+    <div class="categories">
+
+        <div class="category">
+            <span>🍔</span>
+            <h3>Burgers</h3>
+        </div>
+
+        <div class="category">
+            <span>🍕</span>
+            <h3>Pizza</h3>
+        </div>
+
+        <div class="category">
+            <span>🍰</span>
+            <h3>Desserts</h3>
+        </div>
+
+        <div class="category">
+            <span>🥤</span>
+            <h3>Drinks</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MENU -->
+
+<section class="menu" id="menu">
+
+    <h2 class="heading">Our Delicious Menu 🍴</h2>
+
+    <p class="subheading">
+        Made fresh, served with love!
+    </p>
+
+    <div class="food-items">
+
+        <div class="food-card">
+
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+            alt="Cheese burger">
+
+            <h3>Cheese Burger</h3>
+
+            <p>Juicy burger with cheese and fresh veggies.</p>
+
+            <span class="price">Rs. 650</span>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+            alt="Pizza">
+
+            <h3>Italian Pizza</h3>
+
+            <p>Cheesy pizza with delicious toppings.</p>
+
+            <span class="price">Rs. 1200</span>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+            alt="Chocolate cake">
+
+            <h3>Chocolate Cake</h3>
+
+            <p>Soft chocolate cake for sweet cravings.</p>
+
+            <span class="price">Rs. 450</span>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600"
+            alt="Fresh drink">
+
+            <h3>Fresh Drink</h3>
+
+            <p>Refreshing fruity drink for your day.</p>
+
+            <span class="price">Rs. 300</span>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
+            alt="Special pizza">
+
+            <h3>Special Pizza</h3>
+
+            <p>A tasty pizza full of cheesy goodness.</p>
+
+            <span class="price">Rs. 1350</span>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"
+            alt="Donuts">
+
+            <h3>Sweet Donuts</h3>
+
+            <p>Soft and yummy donuts with sweet toppings.</p>
+
+            <span class="price">Rs. 250</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPECIAL FOOD -->
+
+<section class="special">
+
+    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700"
+    alt="Strawberry dessert">
+
+    <div class="special-text">
+
+        <h2>Today's Sweet Special 🍓</h2>
+
+        <p>
+        Treat yourself to our delicious strawberry dessert.
+        A perfect combination of sweetness, freshness
+        and happiness in every bite!
+        </p>
+
+        <span class="price">Rs. 550</span>
+
+        <a href="#order" class="btn">Order Now ♡</a>
+
+    </div>
+
+</section>
+
+
+<!-- ORDER FORM -->
+
+<section class="order-section" id="order">
+
+    <h2 class="heading">♡ Place Your Order ♡</h2>
+
+    <p class="subheading">
+        Your favourite food is just one order away! 🍓
+    </p>
+
+    <div class="order-box">
+
+        <form action="#" method="get">
+
+            <label>Your Full Name</label>
+
+            <input type="text"
+            name="customer"
+            placeholder="Enter your name"
+            required>
+
+
+            <label>Phone Number</label>
+
+            <input type="tel"
+            name="phone"
+            placeholder="03XX XXXXXXX"
+            required>
+
+
+            <label>Select Your Food</label>
+
+            <select name="food" required>
+
+                <option value="">Choose your favourite food</option>
+
+                <option>Cheese Burger - Rs. 650</option>
+
+                <option>Italian Pizza - Rs. 1200</option>
+
+                <option>Chocolate Cake - Rs. 450</option>
+
+                <option>Fresh Drink - Rs. 300</option>
+
+                <option>Special Pizza - Rs. 1350</option>
+
+                <option>Sweet Donuts - Rs. 250</option>
+
+            </select>
+
+
+            <label>Quantity</label>
+
+            <input type="number"
+            name="quantity"
+            min="1"
+            value="1"
+            required>
+
+
+            <label>Your Delivery Address</label>
+
+            <textarea
+            name="address"
+            rows="4"
+            placeholder="Enter your complete address..."
+            required></textarea>
+
+
+            <label>Payment Method</label>
+
+            <select name="payment" required>
+
+                <option value="">Select payment method</option>
+
+                <option>Cash on Delivery</option>
+
+                <option>Bank Transfer</option>
+
+            </select>
+
+
+            <label>Special Instructions (Optional)</label>
+
+            <textarea
+            name="instructions"
+            rows="3"
+            placeholder="Any extra instructions?"></textarea>
+
+
+            <button type="submit" class="order-btn">
+                Place My Order ♡
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="heading">About Sweet Bites ♡</h2>
+
+    <div class="about">
+
+        <p>
+        Sweet Bites is a little food paradise where
+        delicious flavours meet happiness.
+        We believe good food makes every day special.
+        From cheesy pizzas to sweet desserts,
+        there's something here for everyone.
+        </p>
+
+        <p>
+        Thank you for visiting our little cafe!
+        We hope you enjoy every bite. 🍓
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🍓 Sweet Bites Cafe</h2>
+
+    <p>Good food. Sweet moments. Happy hearts.</p>
+
+    <p>Contact: sweetbites@example.com</p>
+
+    <p>Made with ♡ and lots of love!</p>
+
+    <p>© 2026 Sweet Bites</p>
+
+</footer>
+
+</body>
+</html>
